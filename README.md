@@ -36,13 +36,18 @@ Make sure you have the following installed on your machine:
    ```
 
 3. **Environment Variables**:
-   Create a `.env` file in the root of the project. Make sure to define the necessary variables (e.g., MongoDB URI, Redis URL, Port). Example:
+   Copy the example file and adjust it if needed:
 
-   ```env
-   PORT=3000
-   MONGODB_URI=mongodb://localhost:27017/url-shortener
-   REDIS_URL=redis://localhost:6379
+   ```bash
+   cp .env.example .env
    ```
+
+   | Variable           | Default                                   | Description                 |
+   | ------------------ | ----------------------------------------- | --------------------------- |
+   | `PORT`             | `3000`                                    | HTTP port                   |
+   | `MONGO_URI`        | `mongodb://localhost:27017/url-short-pro` | MongoDB connection string   |
+   | `REDIS_URL`        | `redis://localhost:6379`                  | Redis connection string     |
+   | `REDIS_EXPIRATION` | `86400`                                   | Cache TTL in seconds (24 h) |
 
 4. **Start Infrastructure (MongoDB & Redis)**:
    You can easily spin up the required databases using Docker Compose:
@@ -65,9 +70,12 @@ Make sure you have the following installed on your machine:
 
 - `npm run dev`: Starts the server in development mode using `tsx watch` with environment variables from `.env`.
 - `npm start`: Starts the application using `tsx` with environment variables from `.env`.
-- `npm run docker:run`: Starts MongoDB and Redis containers in the background (`docker-compose up -d`).
-- `npm test`: Runs integration and unit tests using the native Node.js test runner.
+- `npm run docker:run`: Starts MongoDB and Redis containers in the background (`docker compose up -d`).
+- `npm test`: Runs integration and unit tests using the native Node.js test runner (requires MongoDB and Redis running).
 - `npm run test:watch`: Runs tests in watch mode.
+- `npm run typecheck`: Type-checks the project with `tsc --noEmit`.
+- `npm run lint`: Lints the code with ESLint.
+- `npm run format` / `npm run format:check`: Formats the code with Prettier, or checks formatting.
 
 ## 📂 Project Structure
 

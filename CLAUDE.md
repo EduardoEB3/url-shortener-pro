@@ -44,8 +44,6 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 - `REDIS_URL` (default `redis://localhost:6379`)
 - `REDIS_EXPIRATION` (default 86400)
 
-The README says `MONGODB_URI`, which is wrong. The code reads `MONGO_URI`.
-
 ## Tests
 
 - `tests/unit/`: mock the service and controller.
@@ -57,7 +55,6 @@ The README says `MONGODB_URI`, which is wrong. The code reads `MONGO_URI`.
 - Import style is inconsistent (`url.service.ts` uses `.js` suffixes, the rest are extensionless), but `npm run typecheck` passes, so it is cosmetic.
 - Error responses differ: controllers return `{error}`, `errorHandler` returns `{success, message}` (and is effectively unreachable, since controllers catch their own errors).
 - Git repo on branch `main`. Code is formatted with Prettier, so keep `npm run format:check` clean.
-- Package metadata is inconsistent: `package.json` says ISC, the README says MIT.
 
 ## Known issues (not yet fixed)
 
