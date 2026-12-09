@@ -24,7 +24,7 @@ Request flow: route, then middleware, then controller, then service, then Mongoo
 - `src/routes/`, `src/controllers/`: `url.*` and `health.*`.
 - `src/services/url.service.ts`: business logic.
 - `src/models/url.model.ts`: `urls` collection with `originalUrl`, `shortCode` (unique), `clicks`, plus timestamps.
-- `src/middlewares/`: `validateUrl` (create only) and `errorHandler`.
+- `src/middlewares/`: `validateUrl` (create only) and `errorHandler`. `validateUrl` parses with `new URL()` and accepts only public `http(s)` URLs: no credentials, no localhost, private, link-local or loopback hosts (IPv4 and IPv6), max 2048 characters. It only checks the literal host, so a public domain that resolves to a private IP is not blocked.
 - `src/shared/interfaces/url.interface.ts`: `IUrl`.
 
 Endpoints:
@@ -49,7 +49,8 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 - `tests/unit/`: mock the service and controller.
 - `tests/integration/`: use real Mongo and Redis and write real documents.
 - `tests/unit/url.service.unit.test.ts`: `UrlService` with Redis and the model mocked (`mock.method`), no database needed.
-- Still untested: `validateUrl` and `errorHandler`.
+- `tests/unit/validateUrl.unit.test.ts`: table-driven accept/reject cases for the URL validator.
+- Still untested: `errorHandler`.
 
 ## Conventions and gotchas
 
@@ -59,6 +60,5 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 
 ## Known issues (not yet fixed)
 
-- Short-code collisions are not retried and surface as a 500.
-- `validateUrl` only checks the `http(s)://` prefix. There is no rate limiting, auth or helmet.
+- There is no rate limiting, auth or helmet.
 - Docker Compose publishes Mongo (27017) and Redis (6379) on all interfaces without authentication, using `mongo:latest`.
