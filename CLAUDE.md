@@ -33,7 +33,7 @@ Endpoints:
 - `POST /url/create` with body `{url}`. Returns 201 with the saved document, or 400 on an invalid URL.
 - `GET /url/:shortCode`. Returns a 302 redirect or a 404.
 
-Caching: Redis key is `shortCode`, value is `originalUrl`, TTL is `REDIS_EXPIRATION` seconds (default 86400). Create does not populate the cache; it is filled on the first redirect (cache miss). Cache hit increments clicks with an un-awaited `$inc`. Cache miss does `findOne`, sets the key, then `clicks++; save()`.
+Caching: Redis key is `shortCode`, value is `originalUrl`, TTL is `REDIS_EXPIRATION` seconds (default 86400). Create does not populate the cache; it is filled on the first redirect (cache miss). Cache hit increments clicks with a fire-and-forget `$inc` (errors are logged). Cache miss does an atomic `findOneAndUpdate` with `$inc`, then sets the key.
 
 ## Environment variables
 
@@ -48,7 +48,8 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 
 - `tests/unit/`: mock the service and controller.
 - `tests/integration/`: use real Mongo and Redis and write real documents.
-- Coverage is thin: nothing tests `UrlService`, `validateUrl` or `errorHandler`, or the click and cache logic.
+- `tests/unit/url.service.unit.test.ts`: `UrlService` with Redis and the model mocked (`mock.method`), no database needed.
+- Still untested: `validateUrl` and `errorHandler`.
 
 ## Conventions and gotchas
 
@@ -59,6 +60,5 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 ## Known issues (not yet fixed)
 
 - Short-code collisions are not retried and surface as a 500.
-- Click counting on a cache miss is non-atomic. The cache-hit `$inc` has no `.catch`.
 - `validateUrl` only checks the `http(s)://` prefix. There is no rate limiting, auth or helmet.
 - Docker Compose publishes Mongo (27017) and Redis (6379) on all interfaces without authentication, using `mongo:latest`.

@@ -82,3 +82,72 @@ describe('UrlService.getOriginalUrl', () => {
     });
   });
 });
+
+describe('UrlService.createShortUrl', () => {
+  const duplicateKeyError = () =>
+    Object.assign(new Error('E11000'), { code: 11000 });
+
+  afterEach(() => {
+    mock.restoreAll();
+  });
+
+  it('saves and returns the document on the first attempt', async () => {
+    const save = mock.method(
+      urlModel.prototype,
+      'save',
+      async function (this: unknown) {
+        return this;
+      },
+    );
+
+    const result = await UrlService.createShortUrl('https://example.com');
+
+    assert.equal(save.mock.callCount(), 1);
+    assert.equal(result.originalUrl, 'https://example.com');
+    assert.equal(result.shortCode.length, 6);
+  });
+
+  it('retries with a new short code when the code already exists', async () => {
+    const codes: string[] = [];
+    const save = mock.method(
+      urlModel.prototype,
+      'save',
+      async function (this: { shortCode: string }) {
+        codes.push(this.shortCode);
+        if (codes.length === 1) throw duplicateKeyError();
+        return this;
+      },
+    );
+
+    const result = await UrlService.createShortUrl('https://example.com');
+
+    assert.equal(save.mock.callCount(), 2);
+    assert.notEqual(codes[0], codes[1]);
+    assert.equal(result.shortCode, codes[1]);
+  });
+
+  it('gives up with an error after 5 consecutive collisions', async () => {
+    const save = mock.method(urlModel.prototype, 'save', async () => {
+      throw duplicateKeyError();
+    });
+
+    await assert.rejects(() =>
+      UrlService.createShortUrl('https://example.com'),
+    );
+
+    assert.equal(save.mock.callCount(), 5);
+  });
+
+  it('does not retry on errors other than duplicate key', async () => {
+    const save = mock.method(urlModel.prototype, 'save', async () => {
+      throw new Error('mongo down');
+    });
+
+    await assert.rejects(
+      () => UrlService.createShortUrl('https://example.com'),
+      /mongo down/,
+    );
+
+    assert.equal(save.mock.callCount(), 1);
+  });
+});
