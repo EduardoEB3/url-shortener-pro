@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, Response } from 'express';
 
 export const errorHandler = (
   err: unknown,
@@ -10,6 +10,6 @@ export const errorHandler = (
 
   return res.status(500).json({
     success: false,
-    message: err instanceof Error ? err.message : "Internal Server Error",
+    message: err instanceof Error ? err.message : 'Internal Server Error',
   });
 };

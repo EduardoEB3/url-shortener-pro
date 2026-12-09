@@ -5,7 +5,7 @@ services:
     image: mongo:latest
     container_name: url-short-mongodb
     ports:
-      - "27017:27017"
+      - '27017:27017'
     volumes:
       - mongodb_data:/data/db
     restart: unless-stopped
@@ -14,7 +14,7 @@ services:
     image: redis:alpine
     container_name: url-short-redis
     ports:
-      - "6379:6379"
+      - '6379:6379'
     volumes:
       - redis_data:/data
     restart: unless-stopped

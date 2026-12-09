@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction } from 'express';
 
 export const validateUrl = (
   req: Request,
@@ -12,7 +12,7 @@ export const validateUrl = (
   if (!url || !urlRegex.test(url)) {
     return res.status(400).json({
       error:
-        "Invalid URL. Please provide a valid URL starting with http:// or https://",
+        'Invalid URL. Please provide a valid URL starting with http:// or https://',
     });
   }
 

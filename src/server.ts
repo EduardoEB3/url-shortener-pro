@@ -1,6 +1,6 @@
-import app from "./app";
-import { connectMongoDB } from "./config/database";
-import { connectRedis } from "./config/redis";
+import app from './app';
+import { connectMongoDB } from './config/database';
+import { connectRedis } from './config/redis';
 
 const PORT = process.env.PORT || 3000;
 
