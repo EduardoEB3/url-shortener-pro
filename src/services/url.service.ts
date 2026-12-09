@@ -20,13 +20,22 @@ export class UrlService {
 
     if (cachedUrl) {
       console.log('🚀 Cache Hit: Serving from Redis');
-      urlModel.updateOne({ shortCode }, { $inc: { clicks: 1 } }).exec();
+      urlModel
+        .updateOne({ shortCode }, { $inc: { clicks: 1 } })
+        .exec()
+        .catch((error) =>
+          console.error('❌ Failed to increment clicks:', error),
+        );
 
       return cachedUrl;
     }
 
     console.log('🐢 Cache Miss: Searching in MongoDB');
-    const urlDoc = await urlModel.findOne({ shortCode });
+    // Atomic increment: avoids the read-modify-write race of findOne + save
+    const urlDoc = await urlModel.findOneAndUpdate(
+      { shortCode },
+      { $inc: { clicks: 1 } },
+    );
 
     if (urlDoc) {
       console.log('🚀 MongoDB Hit: Serving from MongoDB');
@@ -36,9 +45,6 @@ export class UrlService {
           value: parseInt(process.env.REDIS_EXPIRATION as string, 10) || 86400,
         },
       });
-
-      urlDoc.clicks++;
-      await urlDoc.save();
 
       return urlDoc.originalUrl;
     }
