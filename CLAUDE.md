@@ -5,7 +5,7 @@ REST API that shortens URLs and redirects short codes to the original URL. Mongo
 ## Commands
 
 - `npm install`
-- `npm run docker:run`: start MongoDB and Redis (docker-compose). Required before the app or the integration tests.
+- `npm run docker:run`: start MongoDB and Redis (`docker compose up -d`, Compose v2). Required before the app or the integration tests.
 - `npm run dev`: watch mode via `tsx` (loads `.env`).
 - `npm start`: run once via `tsx` (loads `.env`).
 - `npm test` / `npm run test:watch`: `tsx --test tests/**/*.test.ts` (Node native runner + `supertest`).
@@ -55,7 +55,7 @@ The README says `MONGODB_URI`, which is wrong. The code reads `MONGO_URI`.
 
 ## Conventions and gotchas
 
-- Import style is inconsistent: `url.service.ts` uses `.js` suffixes, everything else is extensionless. `tsx` hides this; plain `tsc` would likely fail.
+- Import style is inconsistent (`url.service.ts` uses `.js` suffixes, the rest are extensionless), but `npm run typecheck` passes, so it is cosmetic.
 - Error responses differ: controllers return `{error}`, `errorHandler` returns `{success, message}` (and is effectively unreachable, since controllers catch their own errors).
 - Git was initialised on branch `main` with no commits yet.
 - Package metadata is inconsistent: `package.json` says ISC, the README says MIT.

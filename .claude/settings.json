@@ -7,15 +7,15 @@
       "Bash(npm run lint)",
       "Bash(npm run format:check)",
       "Bash(npm run docker:run)",
-      "Bash(docker-compose ps)",
-      "Bash(docker-compose logs:*)",
+      "Bash(docker compose ps)",
+      "Bash(docker compose logs:*)",
       "Bash(git status)",
       "Bash(git diff:*)",
       "Bash(git log:*)"
     ],
     "deny": [
       "Read(./.env)",
-      "Bash(docker-compose down -v:*)",
+      "Bash(docker compose down -v:*)",
       "Bash(git push:*)"
     ]
   }
