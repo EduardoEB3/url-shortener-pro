@@ -6,11 +6,11 @@ import { UrlService } from '../../src/services/url.service';
 
 describe('UrlController', () => {
   const createMockResponse = () => {
-    const res: any = {};
+    const res: Record<string, unknown> = {};
     res.status = mock.fn(() => res);
     res.json = mock.fn(() => res);
     res.redirect = mock.fn(() => res);
-    return res as Response;
+    return res as unknown as Response;
   };
 
   afterEach(() => {

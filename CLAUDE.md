@@ -11,7 +11,6 @@ REST API that shortens URLs and redirects short codes to the original URL. Mongo
 - `npm test` / `npm run test:watch`: `tsx --test tests/**/*.test.ts` (Node native runner + `supertest`).
 - `npm run typecheck`: `tsc --noEmit`. Code is run directly by `tsx`, so type errors are not caught at runtime; run this to catch them.
 - `npm run lint` (ESLint, flat config in `eslint.config.mjs`), `npm run format` / `format:check` (Prettier, `.prettierrc`).
-- Lint tooling devDependencies must be installed once: `npm i -D eslint @eslint/js typescript-eslint prettier eslint-config-prettier`.
 - There is no build script.
 - Claude Code permissions live in `.claude/settings.json`.
 
@@ -57,7 +56,7 @@ The README says `MONGODB_URI`, which is wrong. The code reads `MONGO_URI`.
 
 - Import style is inconsistent (`url.service.ts` uses `.js` suffixes, the rest are extensionless), but `npm run typecheck` passes, so it is cosmetic.
 - Error responses differ: controllers return `{error}`, `errorHandler` returns `{success, message}` (and is effectively unreachable, since controllers catch their own errors).
-- Git was initialised on branch `main` with no commits yet.
+- Git repo on branch `main`. Code is formatted with Prettier, so keep `npm run format:check` clean.
 - Package metadata is inconsistent: `package.json` says ISC, the README says MIT.
 
 ## Known issues (not yet fixed)

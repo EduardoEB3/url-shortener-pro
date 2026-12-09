@@ -12,7 +12,7 @@ export class UrlController {
 
       const result = await UrlService.createShortUrl(url);
       return res.status(201).json(result);
-    } catch (error) {
+    } catch {
       return res.status(500).json({ error: 'Internal Server Error' });
     }
   }
@@ -32,7 +32,7 @@ export class UrlController {
       }
 
       return res.status(404).json({ error: 'URL not found' });
-    } catch (error) {
+    } catch {
       return res.status(500).json({ error: 'Internal Server Error' });
     }
   }
