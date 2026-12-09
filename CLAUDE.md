@@ -61,4 +61,4 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 ## Known issues (not yet fixed)
 
 - There is no rate limiting, auth or helmet.
-- Docker Compose publishes Mongo (27017) and Redis (6379) on all interfaces without authentication, using `mongo:latest`.
+- Mongo and Redis run without authentication. They are pinned (`mongo:9.0`, `redis:8.12-alpine`) and bound to `127.0.0.1` only, so they are not reachable from the network.
