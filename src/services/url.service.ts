@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { urlModel } from '../models/url.model.js';
-import { IUrl } from '../shared/interfaces/url.interface.js';
-import { redisClient } from '../config/redis.js';
+import { urlModel } from '../models/url.model';
+import { IUrl } from '../shared/interfaces/url.interface';
+import { redisClient } from '../config/redis';
 
 const MAX_SHORT_CODE_ATTEMPTS = 5;
 const MONGO_DUPLICATE_KEY_ERROR = 11000;

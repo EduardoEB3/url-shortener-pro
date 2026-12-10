@@ -55,7 +55,7 @@ Loaded from `.env` via `--env-file=.env`. Copy `.env.example` to `.env`; `.env` 
 
 ## Conventions and gotchas
 
-- Import style is inconsistent (`url.service.ts` uses `.js` suffixes, the rest are extensionless), but `npm run typecheck` passes, so it is cosmetic.
+- Imports are extensionless everywhere (`../models/url.model`, not `.js`).
 - Error responses are all `{error}`. `errorHandler` is reachable (e.g. `express.json()` parse errors): malformed JSON is 400, an oversized body is 413, anything else is a generic 500 that never leaks the internal message. Controllers catch their own errors and return a generic 500.
 - Controllers trust `validateUrl` for the `url` body field and Express for `:shortCode`, so they do not re-check them. Express 5 leaves `req.body` undefined when no JSON was sent; use `req.body?.x`.
 - Git repo on branch `main`. Code is formatted with Prettier, so keep `npm run format:check` clean.

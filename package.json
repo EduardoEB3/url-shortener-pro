@@ -1,8 +1,8 @@
 {
   "name": "url-shortener-pro",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.ts",
+  "description": "URL shortener REST API with Express 5, TypeScript, MongoDB and a Redis cache",
+  "main": "src/server.ts",
   "scripts": {
     "docker:run": "docker compose up -d",
     "dev": "tsx watch --env-file=.env src/server.ts",
@@ -14,8 +14,13 @@
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "url-shortener",
+    "express",
+    "typescript",
+    "mongodb",
+    "redis"
+  ],
   "license": "MIT",
   "dependencies": {
     "express": "^5.2.1",
@@ -28,7 +33,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
-    "@types/mongoose": "^5.11.96",
     "@types/node": "^25.6.0",
     "@types/supertest": "^7.2.0",
     "eslint": "^10.16.0",

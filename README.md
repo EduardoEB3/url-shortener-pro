@@ -22,10 +22,10 @@ Make sure you have the following installed on your machine:
 
 ## 🛠️ Installation & Setup
 
-1. **Clone the repository** (if you haven't already):
+1. **Clone the repository**:
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/<your-username>/url-shortener-pro.git
    cd url-shortener-pro
    ```
 
@@ -66,6 +66,27 @@ Make sure you have the following installed on your machine:
      npm start
      ```
 
+## 🔌 API
+
+| Method | Path              | Description                                                            |
+| ------ | ----------------- | ---------------------------------------------------------------------- |
+| `GET`  | `/health`         | Liveness check: `{ status, uptime, timestamp }`                        |
+| `POST` | `/url/create`     | Body `{ "url": "https://..." }`. Returns `201` with the saved document |
+| `GET`  | `/url/:shortCode` | `302` redirect to the original URL, or `404`                           |
+
+```bash
+curl -X POST http://localhost:3000/url/create \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://example.com"}'
+```
+
+**Behaviour worth knowing**
+
+- Only public `http(s)` URLs are accepted: no credentials, and no `localhost`, private, loopback or link-local addresses. Maximum length is 2048 characters.
+- Rate limits per client: `POST /url/create` 10 requests/minute, `GET /url/:shortCode` 120 requests/minute (`429` when exceeded). Limits are in memory, so they are per process.
+- Redirects are cached in Redis (`REDIS_EXPIRATION`), and every redirect increments the `clicks` counter atomically.
+- Errors are returned as `{ "error": "..." }`. Security headers are set with `helmet`.
+
 ## 📜 Available Scripts
 
 - `npm run dev`: Starts the server in development mode using `tsx watch` with environment variables from `.env`.
@@ -85,7 +106,7 @@ src/
 ├── server.ts              # Server entry point
 ├── config/                # Configuration files (Database, Redis, etc.)
 ├── controllers/           # Route handlers / Logic
-├── middlewares/           # Custom Express middlewares
+├── middlewares/           # URL validation, rate limiting, error handling
 ├── models/                # Mongoose Database Models
 ├── routes/                # API Route definitions
 ├── services/              # Business logic layer
@@ -96,6 +117,10 @@ tests/
 ├── integration/           # API integration tests
 └── unit/                  # Unit tests for services and utils
 ```
+
+## 🤖 Working with Claude Code
+
+The repository includes a `CLAUDE.md` (architecture, commands and conventions) and a `.claude/settings.json` (a small permission allowlist) so [Claude Code](https://claude.com/claude-code) can work on the project with the right context.
 
 ## 📝 License
 
