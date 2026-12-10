@@ -1,5 +1,5 @@
-import mongoose, { Schema } from "mongoose";
-import { IUrl } from "../shared/interfaces/url.interface";
+import mongoose, { Schema } from 'mongoose';
+import { IUrl } from '../shared/interfaces/url.interface';
 
 const urlSchema: Schema = new Schema(
   {
@@ -12,4 +12,4 @@ const urlSchema: Schema = new Schema(
   },
 );
 
-export const urlModel = mongoose.model<IUrl>("urls", urlSchema);
+export const urlModel = mongoose.model<IUrl>('urls', urlSchema);

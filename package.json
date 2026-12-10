@@ -1,31 +1,46 @@
 {
   "name": "url-shortener-pro",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.ts",
+  "description": "URL shortener REST API with Express 5, TypeScript, MongoDB and a Redis cache",
+  "main": "src/server.ts",
   "scripts": {
-    "docker:run": "docker-compose up -d",
+    "docker:run": "docker compose up -d",
     "dev": "tsx watch --env-file=.env src/server.ts",
     "start": "tsx --env-file=.env src/server.ts",
     "test": "tsx --test tests/**/*.test.ts",
-    "test:watch": "tsx --test --watch tests/**/*.test.ts"
+    "test:watch": "tsx --test --watch tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "url-shortener",
+    "express",
+    "typescript",
+    "mongodb",
+    "redis"
+  ],
+  "license": "MIT",
   "dependencies": {
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
     "mongoose": "^9.6.1",
     "nanoid": "^5.1.11",
     "redis": "^5.12.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/express": "^5.0.6",
-    "@types/mongoose": "^5.11.96",
     "@types/node": "^25.6.0",
     "@types/supertest": "^7.2.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
     "supertest": "^7.2.2",
     "tsx": "^4.21.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   }
 }
