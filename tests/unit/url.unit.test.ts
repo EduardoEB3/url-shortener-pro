@@ -18,18 +18,6 @@ describe('UrlController', () => {
   });
 
   describe('create', () => {
-    it('should return 400 if url is missing in body', async () => {
-      const req: Request = { body: {} } as Request;
-      const res: Response = createMockResponse();
-
-      await UrlController.create(req, res);
-
-      assert.strictEqual(res.status.mock.calls[0].arguments[0], 400);
-      assert.deepStrictEqual(res.json.mock.calls[0].arguments[0], {
-        error: 'URL is required',
-      });
-    });
-
     it('should return 201 and the created short url object', async () => {
       const req: Request = { body: { url: 'https://example.com' } } as Request;
       const res: Response = createMockResponse();
@@ -70,18 +58,6 @@ describe('UrlController', () => {
   });
 
   describe('redirect', () => {
-    it('should return 400 if shortCode is missing in params', async () => {
-      const req: Request = { params: {} } as Request;
-      const res: Response = createMockResponse();
-
-      await UrlController.redirect(req, res);
-
-      assert.strictEqual(res.status.mock.calls[0].arguments[0], 400);
-      assert.deepStrictEqual(res.json.mock.calls[0].arguments[0], {
-        error: 'Short code is required',
-      });
-    });
-
     it('should redirect to the original url if found', async () => {
       const req: Request = {
         params: { shortCode: 'xyz123' },

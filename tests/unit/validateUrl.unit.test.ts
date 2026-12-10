@@ -76,3 +76,21 @@ describe('validateUrl middleware', () => {
     });
   }
 });
+
+describe('validateUrl middleware without a parsed body', () => {
+  // Express 5 leaves req.body undefined when no JSON body was sent
+  it('rejects with 400 instead of throwing when req.body is undefined', () => {
+    const json = mock.fn();
+    const res = { status: mock.fn(() => ({ json })) } as unknown as Response;
+    const next = mock.fn();
+
+    validateUrl({ body: undefined } as Request, res, next);
+
+    assert.equal(next.mock.callCount(), 0);
+    assert.equal(
+      (res.status as ReturnType<typeof mock.fn>).mock.calls[0].arguments[0],
+      400,
+    );
+    assert.match(json.mock.calls[0].arguments[0].error, /Invalid URL/);
+  });
+});

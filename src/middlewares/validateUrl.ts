@@ -70,7 +70,8 @@ export const validateUrl = (
   res: Response,
   next: NextFunction,
 ) => {
-  const { url } = req.body;
+  // Express 5 leaves req.body undefined when no JSON body was sent
+  const url = req.body?.url;
 
   if (!isValidUrl(url)) {
     return res.status(400).json({
